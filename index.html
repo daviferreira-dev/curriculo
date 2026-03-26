@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Currículo | Dev</title>
+    <style>
+        /* Estilização Geral - Mantendo o fundo moderno */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1e2f 0%, #2d2d44 100%);
+            color: #fff;
+            overflow-x: hidden; /* Evita barra de rolagem horizontal */
+        }
+
+        .container {
+            width: 95%;
+            max-width: 900px; /* Um pouco mais estreito para parecer mais um documento */
+            text-align: center;
+            padding: 40px 0; /* Espaço no topo e fundo */
+        }
+
+        /* O segredo para parecer uma imagem:
+           Removemos o fundo do wrapper, sombras pesadas e bordas.
+           Deixamos o PDF flutuar suavemente. */
+        .cv-wrapper {
+            width: 100%;
+            /* A altura precisa ser proporcional a uma folha A4 para não cortar */
+            height: 0;
+            padding-bottom: 141.4%; /* Proporção A4 (sqrt(2) * 100) */
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Sombra suave no documento */
+            border-radius: 4px; /* Bordas levemente arredondadas */
+            overflow: hidden;
+            background: white; /* Fundo branco para o caso do PDF demorar a carregar */
+        }
+
+        /* Estilizando o objeto que carrega o PDF */
+        .cv-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Botão de Download (Mantido, pois é essencial) */
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: linear-gradient(to right, #3a7bd5, #00d2ff);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+        }
+
+        /* Ajuste para telas pequenas */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="cv-wrapper">
+            <object 
+                data="Curriculos.pdf#toolbar=0&navpanes=0&scrollbar=0" 
+                type="application/pdf" 
+                class="cv-content">
+                
+                <div style="padding: 20px; color: #333;">
+                    <p>Não foi possível exibir o currículo diretamente.</p>
+                    <a href="Curriculos.pdf" style="color: #3a7bd5;">Clique aqui para baixar o PDF.</a>
+                </div>
+            </object>
+        </div>
+
+        <a href="Curriculos.pdf" download class="btn-download">
+            <span>⬇</span> Baixar Currículo (PDF)
+        </a>
+    </div>
+
+</body>
+</html>
